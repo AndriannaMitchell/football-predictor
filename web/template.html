@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football matchup predictor</title>
+<meta name="claude:search" content="An interactive football matchup predictor for every NFL and college team. Pick a home and away team to see the predicted winner, win probability, point margin and projected score, mark players out to test what-ifs, and browse this week's picks filtered by confidence, power rankings and backtested accuracy. A sky-blue sports-report style dashboard, like a sportsbook preview page or a stats federation report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#4fb3e8,#163a5c);--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#eef6fc,#12233a);--line:light-dark(#cfe3f2,#23395a);--mute:light-dark(#4a6079,#9db3cb);--acc:#ff7a1a;--home:light-dark(#10223a,#e8f1fa);--away:light-dark(#2b8fd0,#6cc4f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:600;color:var(--mute);font-size:13px;text-align:left}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.band{background:var(--sky);color:#fff;padding:22px 0 34px}
+:root[data-theme=dark] .band,.band{--ink2:#fff}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.top h1{font-size:clamp(30px,4.5vw,46px);color:#fff}
+.top p{margin:6px 0 0;color:#eaf6ff;font-size:15px}
+.seg{display:inline-flex;background:rgba(16,34,58,.25);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;color:#fff;padding:10px 20px;border-radius:999px;min-height:44px;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:#10223a}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px}
+.pick label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.pick select{width:100%;min-height:48px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--soft);padding:0 12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn{border:2px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.at{font-family:Outfit;font-weight:600;font-size:22px;text-align:center;color:var(--mute);margin:6px 0 -4px}
+.res .who{font-size:clamp(28px,4vw,42px)}
+.res .lead{color:var(--mute);margin:6px 0 16px}
+.prob{display:flex;height:40px;border-radius:10px;overflow:hidden;font-weight:600;font-size:14px}
+.prob div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;transition:width .4s}
+.prob .h{background:var(--home);color:var(--bg)}
+.prob .a{background:var(--away);color:#fff;justify-content:flex-end}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.nums div{background:var(--soft);border-radius:12px;padding:12px}
+.nums b{display:block;font-family:Outfit;font-size:clamp(22px,3vw,30px);font-weight:600}
+.nums span{font-size:13px;color:var(--mute)}
+.parts h3{font-size:16px;margin:4px 0 8px}
+.part{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;align-items:center;gap:8px;font-size:14px;margin:5px 0}
+.track{position:relative;height:14px;background:var(--soft);border-radius:7px}
+.track i{position:absolute;top:0;bottom:0;border-radius:7px}
+.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--mute)}
+.part b{text-align:right;font-variant-numeric:tabular-nums}
+.line{margin-top:12px;font-size:14px;background:var(--soft);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div><h1>Football matchup predictor</h1><p id="through">Every NFL and college team</p></div>
+   <div class="seg" role="group" aria-label="League"><button id="lg-nfl" aria-pressed="true">NFL</button><button id="lg-cfb" aria-pressed="false">College</button></div>
+  </div>
+  <div class="tool">
+   <div class="card pick">
+    <label for="away">Away team</label><select id="away"></select>
+    <div class="at">at</div>
+    <label for="home">Home team</label><select id="home"></select>
+    <div class="row">
+     <label class="chk"><input type="checkbox" id="neutral"> Neutral field</label>
+     <button class="btn" id="swap">Swap teams</button>
+     <button class="btn" id="clear">Clear player outs</button>
+    </div>
+    <p class="sub" style="margin:14px 0 0;font-size:14px">Mark players out under the result to test injuries. Backups move up automatically.</p>
+   </div>
+   <div class="card res" aria-live="polite">
+    <div class="who big" id="who"></div>
+    <p class="lead" id="lead"></p>
+    <div class="prob"><div class="h" id="ph"></div><div class="a" id="pa"></div></div>
+    <div class="nums">
+     <div><b id="n-by"></b><span>Margin (points)</span></div>
+     <div><b id="n-score"></b><span>Projected score</span></div>
+     <div><b id="n-tot"></b><span>Total points</span></div>
+    </div>
+    <div class="parts"><h3>What the margin is made of</h3><div id="parts"></div></div>
+    <div id="vline"></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.tm h3{font-size:24px}
+.tm .meta{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stats div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.stats b{display:block;font-family:Outfit;font-size:20px;font-weight:600}
+.stats span{font-size:12px;color:var(--mute)}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pl{list-style:none;padding:0;margin:0}
+.pl li{display:grid;grid-template-columns:auto 2.6em minmax(0,1fr) 3.6em;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pl li.out{opacity:.45;text-decoration:line-through}
+.pl input{width:20px;height:20px;accent-color:var(--acc)}
+.pl .pos{font-size:12px;font-weight:600;color:var(--mute)}
+.pl .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.l5{font-size:13px;color:var(--mute);margin:10px 0 0;padding-left:18px}
+.adj{font-weight:600}
+.adj.neg{color:var(--acc)}
+</style>
+<section id="teams">
+ <div class="wrap">
+  <h2>How the two teams compare</h2>
+  <p class="sub">Offense and defense are schedule-adjusted points against an average opponent. Player values are points per game above a typical backup. Untick a player to mark him out.</p>
+  <div class="cmp" id="cmp"></div>
+ </div>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:16px}
+.ctl input[type=range]{width:min(320px,100%);accent-color:var(--acc);height:44px}
+.hit{background:var(--soft);border-radius:12px;padding:10px 14px}
+.hit b{font-family:Outfit;font-size:24px;color:var(--acc)}
+.games td.pick{font-weight:600}
+.games tr{cursor:pointer}
+.games tr:hover td{background:var(--soft)}
+.pc{display:inline-block;min-width:3.2em;text-align:center;border-radius:6px;padding:1px 6px;font-weight:600;font-size:13px;background:var(--soft)}
+.pc.hot{background:var(--acc);color:#fff}
+.dis{color:var(--acc);font-weight:600}
+#await{margin-top:18px;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+#await:empty{display:none}
+#await h3{font-size:18px;margin-bottom:6px}
+#await li{margin:3px 0}
+</style>
+<section id="week">
+ <div class="wrap">
+  <h2 id="wk-title">This week's picks</h2>
+  <p class="sub">Computed with the full model, including injuries on the latest rosters. Slide to only show the games the model is most sure about; the hit rate is what the model actually got at that level in past-season testing. Tap a game to open it above.</p>
+  <div class="ctl">
+   <label for="conf" style="font-weight:600">Only picks at least <span id="conf-v">50</span>% sure</label>
+   <input type="range" id="conf" min="50" max="90" step="5" value="50">
+   <div class="hit" id="hit"></div>
+  </div>
+  <div class="scroll"><table class="games stack" id="games"></table></div>
+  <div id="await"></div>
+ </div>
+</section>
+
+<style>
+.live .big{font-size:clamp(36px,6vw,56px)}
+.live .rec{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;margin-bottom:16px}
+.live ol{list-style:none;padding:0;margin:0;max-width:820px}
+.live li{display:grid;grid-template-columns:2.2em 4.5em minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.live .ok{color:#1a8f4a;font-weight:700}.live .no{color:var(--acc);font-weight:700}
+</style>
+<section id="live" class="live">
+ <div class="wrap">
+  <h2>Live record</h2>
+  <p class="sub">Every pick is saved before kickoff and locked once the game starts, then graded when the final score comes in. Unlike the backtest below, this is the model's real track record.</p>
+  <div id="live-body"></div>
+ </div>
+</section>
+
+<style>
+.acc{display:grid;gap:6px;max-width:820px}
+.ar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 9em;gap:10px;align-items:center;font-size:14px}
+.ar .bar{height:26px;background:var(--soft);border-radius:6px;position:relative;overflow:hidden}
+.ar .bar i{position:absolute;inset:0 auto 0 0;background:var(--sky)}
+.ar .bar i.on{background:var(--acc)}
+.ar .bar span{position:relative;padding-left:8px;line-height:26px;font-weight:600}
+.keys{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.keys div{background:var(--soft);border-radius:12px;padding:12px 16px;min-width:150px}
+.keys b{display:block;font-family:Outfit;font-size:28px;font-weight:600}
+.keys span{font-size:13px;color:var(--mute)}
+</style>
+<section id="accuracy">
+ <div class="wrap">
+  <h2>How often it's right</h2>
+  <p class="sub" id="acc-sub"></p>
+  <div class="keys" id="keys"></div>
+  <div class="acc" id="acc"></div>
+ </div>
+</section>
+
+<style>
+.rk td:first-child{font-family:Outfit;font-weight:600;width:3em}
+.rbar{height:10px;border-radius:5px;background:var(--sky);min-width:2px}
+.find{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--soft);padding:0 12px;font-size:16px;width:min(320px,100%);margin-bottom:12px}
+footer{background:var(--soft);padding:28px 0;font-size:14px;color:var(--mute)}
+footer code{background:var(--bg);padding:1px 6px;border-radius:4px}
+</style>
+<section id="rankings">
+ <div class="wrap">
+  <h2>Power rankings</h2>
+  <p class="sub" id="rk-sub">Points better than an average team on a neutral field. Tap a team to put it in the matchup tool.</p>
+  <input class="find" id="find" type="search" placeholder="Filter teams" aria-label="Filter teams">
+  <div class="scroll"><table class="rk" id="rk"></table></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p id="foot"></p>
+  <p>To refresh: <code>python fetch_data.py</code> then <code>python export_web.py</code>, and open <code>web/index.html</code>. Roster moves and injuries you record with <code>players.py</code> show up after the export. Data: nflverse and cfbfastR-data. For fun and learning, not betting advice.</p>
+ </div>
+</footer>
+
+<script>const D=/*__DATA__*/null;</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Phi=x=>{const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+const short=n=>n.length>16&&n.includes(' ')?n.split(' ').slice(-1)[0]:n;
+const S={lg:'nfl',home:'Kansas City Chiefs',away:'Buffalo Bills',neutral:false,outs:[],conf:50,
+  cfb:{home:'Georgia',away:'Ohio State'},nfl:{home:'Kansas City Chiefs',away:'Buffalo Bills'}};
+let L,T;   // current league data, team map
+
+function lineup(t,outs){
+  const P=L.params,avail=t.players.filter(p=>!outs.has(p.id));let total=0,qb=0;const picked=new Set();
+  for(const [pos,n] of Object.entries(P.slots)){
+    const top=avail.filter(p=>p.p===pos).sort((a,b)=>b.v-a.v).slice(0,n);
+    const s=top.reduce((a,p)=>a+p.v,0);total+=s;if(pos==='QB')qb=s;top.forEach(p=>picked.add(p.id));
+  }
+  return {total,qb,picked};
+}
+function predict(h,a,neutral,outs,smult=1){
+  const P=L.params,lo=Math.min(...L.teams.map(t=>t.off??0)),hi=Math.max(...L.teams.map(t=>t.dfn??0));
+  const eloM=(h.elo-a.elo+(neutral?0:P.hfa))/P.epp;
+  const hp=Math.max(0,P.icpt+(h.off??lo)+(a.dfn??hi)+(neutral?0:P.home_edge));
+  const ap=Math.max(0,P.icpt+(a.off??lo)+(h.dfn??hi));
+  const scoreM=hp-ap,teamM=P.blend*eloM+(1-P.blend)*scoreM;
+  const lh=lineup(h,outs),la=lineup(a,outs);
+  const adjH=h.players.length?lh.total-h.base:0,adjA=a.players.length?la.total-a.base:0;
+  const playerM=P.pw*(adjH-adjA);
+  const fast=((h.elo_fast??h.elo)-(a.elo_fast??a.elo)+(neutral?0:P.hfa))/P.epp;
+  const early=(h.gp<3||a.gp<3)?1:0,div=(h.conf&&h.conf===a.conf)?1:0;
+  const F={elo_margin:eloM,score_margin:scoreM,fast_minus_slow:fast-eloM,player_diff:adjH-adjA,
+    qb_diff:(lh.qb-(h.base_qb??lh.qb))-(la.qb-(a.base_qb??la.qb)),early_x_elo:early*eloM,early_x_score:early*scoreM,div_x_elo:div*eloM,playoff_x_elo:0};
+  const upM=P.meta.features.reduce((s,f,i)=>s+(F[f]??0)*P.meta.coef[i],0);
+  const m=teamM+playerM+upM,total=hp+ap+P.pw*(adjH+adjA)/2;
+  let hs=(total+m)/2,as=(total-m)/2;if(as<0){hs-=as;as=0}
+  return {m,pH:Phi(m/(P.sigma*smult)),hs,as,total,eloM,scoreM,playerM,upM,adjH,adjA,lh,la};
+}
+
+function fillSelects(){
+  const opts=L.teams.map(t=>`<option>${esc(t.name)}</option>`).join('');
+  $('home').innerHTML=opts;$('away').innerHTML=opts;
+  $('home').value=S.home;$('away').value=S.away;$('neutral').checked=S.neutral;
+}
+function part(label,v,scale){
+  const w=Math.min(50,Math.abs(v)/scale*50);
+  const style=v>=0?`left:50%;width:${w}%;background:var(--home)`:`right:50%;width:${w}%;background:var(--away)`;
+  return `<div class="part"><span>${label}</span><div class="track"><i style="${style}"></i></div><b>${v>=0?'+':''}${v.toFixed(1)}</b></div>`;
+}
+function renderMatch(){
+  const h=T[S.home],a=T[S.away],outs=new Set(S.outs);
+  if(!h||!a)return;
+  const g0=L.upcoming.find(u=>(u.home===h.name&&u.away===a.name)||(u.home===a.name&&u.away===h.name));
+  const r=predict(h,a,S.neutral,outs,g0&&g0.post?(L.params.post_mult||1):1),homeWins=r.m>=0,w=homeWins?h:a,p=homeWins?r.pH:1-r.pH;
+  $('who').textContent=`${w.name} win`;
+  $('lead').textContent=`${Math.round(p*100)}% chance, by about ${Math.abs(r.m).toFixed(1)} points${S.neutral?' on a neutral field':' at '+h.name}.`;
+  const ph=Math.round(r.pH*100);
+  $('ph').style.width=ph+'%';$('ph').textContent=`${short(h.name)} ${ph}%`;
+  $('pa').style.width=(100-ph)+'%';$('pa').textContent=`${short(a.name)} ${100-ph}%`;
+  $('n-by').textContent=Math.abs(r.m).toFixed(1);
+  $('n-score').textContent=`${Math.round(r.hs)}–${Math.round(r.as)}`;
+  $('n-tot').textContent=Math.round(r.total);
+  const sc=Math.max(10,Math.abs(r.eloM),Math.abs(r.scoreM),Math.abs(r.m));
+  $('parts').innerHTML=`<p style="margin:0 0 6px;font-size:13px;color:var(--mute)">Bars to the right favor ${esc(short(h.name))}, to the left ${esc(short(a.name))}.</p>`+
+    part('Elo rating',r.eloM,sc)+part('Score model',r.scoreM,sc)+part('Players/lineups',r.playerM,sc)+part('Upgrades',r.upM,sc)+part('Final margin',r.m,sc);
+  const g=L.upcoming.find(u=>(u.home===h.name&&u.away===a.name)||(u.home===a.name&&u.away===h.name));
+  let vl='';
+  if(g&&g.line!=null){const line=g.home===h.name?g.line:-g.line,fav=line>0?h.name:a.name;
+    const gap=Math.abs(r.m-line);
+    vl=`<div class="line"><b>Betting line:</b> ${esc(fav)} by ${Math.abs(line).toFixed(1)}. ${(line>0)===homeWins?'The model agrees on the winner.':'<span class="dis">The model disagrees on the winner.</span>'}${gap>=L.params.disagree?` <span class="dis">Big gap (${gap.toFixed(1)} pts): the market may know something the model doesn't, like an injury. Check the news.</span>`:''}</div>`;}
+  if(g)vl+=`<div class="line">Scheduled ${esc(g.date)}${g.neutral?' (neutral site)':''}.${g.post&&L.league==='cfb'?' Bowl/playoff game: confidence is widened because opt-outs and transfers make these less predictable.':''}</div>`;
+  $('vline').innerHTML=vl;
+  renderTeams(h,a,r,outs);
+}
+function teamCard(t,adj,lu,outs,side){
+  const pl=t.players.slice().sort((x,y)=>(lu.picked.has(y.id)-lu.picked.has(x.id))||(y.v-x.v));
+  const starters=pl.filter(p=>lu.picked.has(p.id)||outs.has(p.id));
+  const bench=pl.filter(p=>!lu.picked.has(p.id)&&!outs.has(p.id)).slice(0,4);
+  const li=p=>`<li class="${outs.has(p.id)?'out':''}"><input type="checkbox" data-id="${esc(p.id)}" ${outs.has(p.id)?'':'checked'} aria-label="${esc(p.n)} plays"><span class="pos">${esc(p.p)}</span><span>${esc(p.n)}</span><span class="v">${p.v>=0?'+':''}${p.v.toFixed(1)}</span></li>`;
+  const inj=(t.inj||[]).length?`<p class="l5" style="padding:0"><b>Official injury report:</b> ${t.inj.map(x=>`${esc(x.n)} ${esc(x.p)} <b style="color:${x.s==='Questionable'?'var(--mute)':'var(--acc)'}">${esc(x.s)}</b>${x.i?' ('+esc(x.i)+')':''}`).join(', ')}. Out and Doubtful are counted as not playing.</p>`:'';
+  const flg=(t.flagged||[]).length?`<p class="l5" style="padding:0;color:var(--acc)">Listed active but hasn't played in 3+ games: ${t.flagged.map(f=>esc(f.n)+' ('+esc(f.p)+(f.auto?', counted as out':', check the news')+')').join(', ')}</p>`:'';
+  const miss=(t.missing||[]).length?`<p class="l5" style="padding:0">Already missing vs recent games: ${t.missing.map(m=>esc(m.n)+' ('+esc(m.p)+')').join(', ')}</p>`:'';
+  return `<div class="tm"><h3>${esc(t.name)}</h3><p class="meta">${side} · ${esc(t.conf||'')} · ${esc(t.rec||'no games')} this season</p>
+  <div class="stats"><div><b>${t.rank?'#'+t.rank:'–'}</b><span>Power rank</span></div><div><b>${t.off_ppg??'–'}</b><span>Offense pts/gm</span></div><div><b>${t.def_ppg??'–'}</b><span>Defense allowed</span></div><div><b>${Math.round(t.elo)}</b><span>Elo</span></div></div>
+  ${t.players.length?`<p style="margin:0 0 6px;font-size:14px">Lineup change: <span class="adj ${adj<-0.05?'neg':''}">${adj>=0?'+':''}${adj.toFixed(1)} pts</span></p>
+  ${inj}${flg}<ul class="pl">${starters.map(li).join('')}</ul>${bench.length?`<p style="margin:10px 0 4px;font-size:13px;color:var(--mute)">Next up</p><ul class="pl">${bench.map(li).join('')}</ul>`:''}${miss}`:'<p class="sub">No player data for this team.</p>'}
+  ${t.last5.length?`<ol class="l5">${t.last5.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</div>`;
+}
+function renderTeams(h,a,r,outs){
+  $('cmp').innerHTML=teamCard(a,r.adjA,r.la,outs,'Away')+teamCard(h,r.adjH,r.lh,outs,S.neutral?'Neutral':'Home');
+}
+function hitAt(c){const rows=L.accuracy?.rows||[];let best=rows[0];for(const r of rows)if(r.t<=c)best=r;return best}
+function renderWeek(){
+  $('conf-v').textContent=S.conf;$('conf').value=S.conf;
+  const rows=L.upcoming.filter(u=>u.prob>=S.conf);
+  const hr=hitAt(S.conf);
+  $('hit').innerHTML=hr?`Past hit rate at this level: <b>${hr.acc}%</b> <span style="font-size:13px;color:var(--mute)">(${hr.n} test games)</span>`:'';
+  $('wk-title').textContent=L.league==='nfl'?"This week's picks":'Bowl and playoff picks';
+  const hasLine=L.upcoming.some(u=>u.line!=null);
+  $('games').innerHTML=`<thead><tr><th>Date</th><th>Game</th><th>Pick</th><th>Sure</th><th>By</th><th>Score</th>${hasLine?'<th>Betting line</th>':''}</tr></thead><tbody>`+
+   (rows.length?rows.map((u,i)=>{const ln=u.line==null?'–':`${esc(short(u.line>0?u.home:u.away))} ${Math.abs(u.line).toFixed(1)}`;
+     const dis=u.line!=null&&((u.line>0)!==(u.pick===u.home));
+     const note=u.flag?' (big gap, check news)':dis?' (disagree)':'';
+     return `<tr data-i="${L.upcoming.indexOf(u)}"><td>${esc(u.date.slice(5))}</td><td>${esc(u.away)} ${u.neutral?'vs':'@'} ${esc(u.home)}</td><td class="pick">${esc(u.pick)}</td><td><span class="pc ${u.prob>=75?'hot':''}">${Math.round(u.prob)}%</span></td><td>${u.by.toFixed(1)}</td><td>${u.as_}–${u.hs}</td>${hasLine?`<td class="${dis||u.flag?'dis':''}">${ln}${note}</td>`:''}</tr>`}).join('')
+   :`<tr><td colspan="7">No games at ${S.conf}% or higher. Slide down to see more.</td></tr>`)+'</tbody>';
+}
+function renderAwait(){
+  const A=L.awaiting||[];
+  $('await').innerHTML=A.length?`<h3>Already kicked off, waiting for the final score</h3><p style="margin:0 0 6px;color:var(--mute);font-size:14px">The model's pregame pick is kept here so you can check it. These move into the results at the next refresh.</p><ul>${A.map(u=>`<li>${esc(u.away)} ${u.neutral?'vs':'@'} ${esc(u.home)}: picked <b>${esc(u.pick)}</b>, ${Math.round(u.prob)}% sure, by ${u.by.toFixed(1)}</li>`).join('')}</ul>`:'';
+}
+function renderLive(){
+  const s=L.live;if(!s){$('live-body').innerHTML='';return}
+  const loss=s.graded-s.correct;
+  let h=`<div class="rec"><div><div class="big">${s.correct}–${loss}</div><span style="color:var(--mute);font-size:14px">${s.graded?`${s.pct}% right (model expected ${s.avg_prob}%)`:'No graded picks yet'}</span></div><div style="color:var(--mute);font-size:14px">${s.logged} picks logged${s.ties?`, ${s.ties} tie${s.ties>1?'s':''}`:''}${s.since?`. Log started ${esc(s.since)}.`:'.'}</div></div>`;
+  if(s.buckets.length)h+=`<div class="acc" style="margin-bottom:16px">${s.buckets.map(b=>`<div class="ar"><span>${b.lo}–${b.hi}%</span><div class="bar"><i class="${b.pct>=80?'on':''}" style="width:${b.pct}%"></i><span>${b.pct}%</span></div><span>${b.n} games (exp. ${b.expected}%)</span></div>`).join('')}</div>`;
+  if(s.recent.length)h+=`<ol>${s.recent.map(r=>`<li><span class="${r.result==='correct'?'ok':r.result==='wrong'?'no':''}">${r.result==='correct'?'✓':r.result==='wrong'?'✗':'='}</span><span>${esc(r.date.slice(5))}</span><span>${esc(r.away)} ${esc(r.score)} ${esc(r.home)}</span><span style="color:var(--mute)">${esc(short(r.pick))} ${Math.round(r.prob)}%</span></li>`).join('')}</ol>`;
+  else h+=`<p class="sub">Picks for upcoming games are saved now and will be graded here after they're played.</p>`;
+  $('live-body').innerHTML=h;
+}
+function renderAcc(){
+  const A=L.accuracy;if(!A){$('acc').innerHTML='';return}
+  $('acc-sub').textContent=`Tested on the ${A.seasons.join(', ')} seasons (${A.games} games), predicting each week using only earlier games. Picking every game gets the first row; only calling the games the model is surer about raises the hit rate but leaves fewer picks.`;
+  $('keys').innerHTML=`<div><b>${A.rows[0].acc}%</b><span>Winners picked, all games</span></div><div><b>${A.mae}</b><span>Avg. miss on margin (pts)</span></div>`+
+    (A.vegas?`<div><b>${A.vegas}%</b><span>Las Vegas line, same games</span></div>`:'')+
+    (()=>{const r=A.rows.find(r=>r.acc>=80);return r?`<div><b>${r.acc}%</b><span>When ${r.t}%+ sure (${r.share}% of games)</span></div>`:''})();
+  $('acc').innerHTML=`<div class="ar" style="color:var(--mute);font-size:13px"><span>Sure at least</span><span>Hit rate</span><span>Games picked</span></div>`+
+    A.rows.map(r=>`<div class="ar"><span>${r.t}%</span><div class="bar"><i class="${r.acc>=80?'on':''}" style="width:${r.acc}%"></i><span>${r.acc}%</span></div><span>${r.share}% (${r.n})</span></div>`).join('');
+}
+function renderRank(){
+  const q=$('find').value.trim().toLowerCase(),R=L.rankings,mx=Math.max(...R.map(r=>r.r));
+  $('rk-sub').textContent=`Points better than an average ${L.league==='nfl'?'NFL':'FBS'} team on a neutral field. Tap a team to put it in the matchup tool.`;
+  $('rk').innerHTML=`<thead><tr><th>#</th><th>Team</th><th>Rating</th><th style="width:30%"></th><th>Off.</th><th>Def.</th></tr></thead><tbody>`+
+   R.map((r,i)=>[r,i]).filter(([r])=>!q||r.n.toLowerCase().includes(q)).map(([r,i])=>`<tr data-n="${esc(r.n)}" style="cursor:pointer"><td>${i+1}</td><td>${esc(r.n)}</td><td>${r.r>=0?'+':''}${r.r.toFixed(1)}</td><td><div class="rbar" style="width:${Math.max(2,r.r/mx*100)}%"></div></td><td>${r.o}</td><td>${r.d}</td></tr>`).join('')+'</tbody>';
+}
+function setLeague(lg){
+  if(L)S[S.lg]={home:S.home,away:S.away};S.lg=lg;L=D[lg];T=Object.fromEntries(L.teams.map(t=>[t.name,t]));
+  S.home=S[lg].home;S.away=S[lg].away;if(!T[S.home])S.home=L.teams[0].name;if(!T[S.away])S.away=L.teams[1].name;S.outs=[];
+  $('lg-nfl').setAttribute('aria-pressed',lg==='nfl');$('lg-cfb').setAttribute('aria-pressed',lg==='cfb');
+  $('through').textContent=`${lg==='nfl'?'NFL':'College'} · ${L.teams.length} teams · results through ${L.data_through} · built ${L.built||''}`;
+  $('foot').textContent=`Model: Elo ratings + schedule-adjusted scoring model + player lineups${L.params.meta.features.length?' + tested upgrades ('+L.params.meta.features.join(', ').replaceAll('_',' ')+')':''}. Win chance uses a typical miss of ${L.params.sigma} points.`;
+  fillSelects();renderAll();
+}
+function renderAll(){renderMatch();renderWeek();renderAwait();renderLive();renderAcc();renderRank()}
+function save(){window.claude?.hot?.snapshot?.(()=>({lg:S.lg,home:S.home,away:S.away,neutral:S.neutral,outs:S.outs,conf:S.conf,nfl:S.nfl,cfb:S.cfb}))}
+function go(home,away,neutral){S.home=home;S.away=away;S.neutral=!!neutral;S.outs=[];fillSelects();renderMatch();save();scrollTo({top:0,behavior:'smooth'})}
+
+$('lg-nfl').onclick=()=>{setLeague('nfl');save()};$('lg-cfb').onclick=()=>{setLeague('cfb');save()};
+$('home').onchange=e=>{S.home=e.target.value;S.outs=[];renderMatch();save()};
+$('away').onchange=e=>{S.away=e.target.value;S.outs=[];renderMatch();save()};
+$('neutral').onchange=e=>{S.neutral=e.target.checked;renderMatch();save()};
+$('swap').onclick=()=>{[S.home,S.away]=[S.away,S.home];fillSelects();renderMatch();save()};
+$('clear').onclick=()=>{S.outs=[];renderMatch();save()};
+$('cmp').onchange=e=>{const id=e.target.dataset.id;if(!id)return;S.outs=e.target.checked?S.outs.filter(x=>x!==id):[...S.outs,id];renderMatch();save()};
+$('conf').oninput=e=>{S.conf=+e.target.value;renderWeek();save()};
+$('games').onclick=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const u=L.upcoming[+tr.dataset.i];go(u.home,u.away,u.neutral)};
+$('rk').onclick=e=>{const tr=e.target.closest('tr[data-n]');if(!tr)return;go(S.home===tr.dataset.n?S.away:S.home,tr.dataset.n,S.neutral)};
+$('find').oninput=renderRank;
+addEventListener('claude:export',e=>e.detail.setRows('#games',L.upcoming.map(u=>({Date:u.date,Game:`${u.away} @ ${u.home}`,Pick:u.pick,'Win %':u.prob,By:u.by,Line:u.line??''}))));
+
+const start=d=>{Object.assign(S,d||{});const lg=S.lg,outs=S.outs||[];setLeague(lg);S.outs=outs;renderMatch()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

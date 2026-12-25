@@ -1,0 +1,15 @@
+{
+  "features": [
+    "early_x_score",
+    "div_x_elo",
+    "fast_minus_slow"
+  ],
+  "coef": [
+    0.20462,
+    -0.18883,
+    0.28982
+  ],
+  "fast_k": 45,
+  "trained_through": "2026-12-19",
+  "sigma": 16.53
+}
