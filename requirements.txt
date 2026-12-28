@@ -1,7 +1,7 @@
 # Exact versions so every install (yours, CI, the scheduled job) is identical.
 # Dependabot (.github/dependabot.yml) opens a pull request when updates or security fixes appear.
 pandas==3.0.5
-numpy==2.5.3
+numpy==2.5.5
 scipy==1.18.1
 scikit-learn==1.9.1
 requests==2.34.2
