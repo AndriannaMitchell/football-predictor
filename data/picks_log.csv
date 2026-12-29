@@ -19,39 +19,39 @@ nfl,2026_16_CAR_PIT,2026,16,2026-12-27 12:00,Pittsburgh Steelers,Carolina Panthe
 nfl,2026_16_TEN_LV,2026,16,2026-12-27 15:05,Las Vegas Raiders,Tennessee Titans,False,Las Vegas Raiders,59.1,3.0,3.0,2026-12-27 14:05,16.0,10.0,correct
 nfl,2026_16_SF_KC,2026,16,2026-12-27 15:25,Kansas City Chiefs,San Francisco 49ers,False,San Francisco 49ers,59.8,-3.2,-2.5,2026-12-27 14:05,20.0,9.0,wrong
 nfl,2026_16_JAX_DAL,2026,16,2026-12-27 19:20,Dallas Cowboys,Jacksonville Jaguars,False,Jacksonville Jaguars,72.6,-7.8,-3.0,2026-12-27 14:05,24.0,30.0,correct
-cfb,401874423,2026,1,2026-12-28 13:00,Virginia Tech,Army,True,Army,59.2,-5.8,,2026-12-27 14:05,,,pending
-cfb,401915453,2026,1,2026-12-28 16:00,Arizona,Duke,True,Arizona,62.1,7.7,,2026-12-28 15:29,,,pending
-nfl,2026_16_NYG_DET,2026,16,2026-12-28 19:15,Detroit Lions,New York Giants,False,Detroit Lions,69.5,6.6,7.0,2026-12-28 15:29,,,pending
-cfb,401874424,2026,1,2026-12-29 13:00,South Carolina,East Carolina,True,South Carolina,61.7,7.4,,2026-12-28 20:38,,,pending
-cfb,401874425,2026,1,2026-12-29 16:30,Clemson,Oklahoma State,True,Clemson,55.4,3.4,,2026-12-28 20:38,,,pending
-cfb,401874426,2026,1,2026-12-29 20:00,Oregon,Houston,True,Oregon,68.0,11.6,,2026-12-28 20:38,,,pending
-cfb,401874427,2026,1,2026-12-30 10:30,Auburn,Louisville,True,Louisville,54.7,-2.9,,2026-12-28 20:38,,,pending
-cfb,401874428,2026,1,2026-12-30 14:00,Kentucky,Penn State,True,Penn State,58.5,-5.3,,2026-12-28 20:38,,,pending
-cfb,401874299,2026,1,2026-12-30 18:30,Utah,Miami,True,Utah,52.6,1.6,,2026-12-28 20:38,,,pending
-cfb,401874429,2026,1,2026-12-31 11:00,Nebraska,Florida,True,Florida,52.2,-1.4,,2026-12-28 20:38,,,pending
-cfb,401874396,2026,1,2026-12-31 13:00,UCLA,SMU,True,UCLA,50.1,0.1,,2026-12-28 20:38,,,pending
-cfb,401874430,2026,1,2026-12-31 14:45,Ole Miss,USC,True,USC,54.0,-2.5,,2026-12-28 20:38,,,pending
-cfb,401874431,2026,1,2026-12-31 18:30,Missouri,Baylor,True,Missouri,59.3,5.9,,2026-12-28 20:38,,,pending
-nfl,2026_17_BAL_CIN,2026,17,2026-12-31 19:15,Cincinnati Bengals,Baltimore Ravens,False,Cincinnati Bengals,69.7,6.7,8.5,2026-12-28 20:37,,,pending
-cfb,401874320,2026,1,2027-01-01 11:00,Notre Dame,Iowa,True,Notre Dame,59.8,6.2,,2026-12-28 20:38,,,pending
-cfb,401874342,2026,1,2027-01-01 15:00,Georgia,BYU,True,Georgia,68.1,11.6,,2026-12-28 20:38,,,pending
-cfb,401874321,2026,1,2027-01-01 19:00,Wake Forest,Texas,True,Texas,55.1,-3.2,,2026-12-28 20:38,,,pending
-cfb,401874432,2026,1,2027-01-02 11:00,Wisconsin,Oklahoma,True,Oklahoma,61.6,-7.3,,2026-12-28 20:38,,,pending
-cfb,401874433,2026,1,2027-01-02 14:30,Louisiana Tech,Memphis,True,Memphis,56.3,-3.9,,2026-12-28 20:38,,,pending
-cfb,401923399,2026,1,2027-01-02 15:30,North Dakota State,Ohio,True,North Dakota State,65.1,9.6,,2026-12-28 20:38,,,pending
-nfl,2026_17_WAS_JAX,2026,17,2027-01-02 15:30,Jacksonville Jaguars,Washington Commanders,False,Jacksonville Jaguars,74.9,8.7,7.0,2026-12-28 20:37,,,pending
-cfb,401874395,2026,1,2027-01-02 18:30,LSU,Iowa State,True,LSU,67.1,11.0,,2026-12-28 20:38,,,pending
-nfl,2026_17_KC_LAC,2026,17,2027-01-02 19:00,Los Angeles Chargers,Kansas City Chiefs,False,Kansas City Chiefs,72.1,-7.6,-7.0,2026-12-28 20:37,,,pending
-nfl,2026_17_NO_ATL,2026,17,2027-01-03 12:00,Atlanta Falcons,New Orleans Saints,False,New Orleans Saints,54.9,-1.6,-3.0,2026-12-28 20:37,,,pending
-nfl,2026_17_SEA_CAR,2026,17,2027-01-03 12:00,Carolina Panthers,Seattle Seahawks,False,Seattle Seahawks,61.0,-3.6,-3.0,2026-12-28 20:37,,,pending
-nfl,2026_17_IND_CLE,2026,17,2027-01-03 12:00,Cleveland Browns,Indianapolis Colts,False,Cleveland Browns,63.2,4.4,4.5,2026-12-28 20:37,,,pending
-nfl,2026_17_NYG_DAL,2026,17,2027-01-03 12:00,Dallas Cowboys,New York Giants,False,New York Giants,53.3,-1.1,,2026-12-28 20:37,,,pending
-nfl,2026_17_BUF_MIA,2026,17,2027-01-03 12:00,Miami Dolphins,Buffalo Bills,False,Buffalo Bills,89.6,-16.4,-16.5,2026-12-28 20:37,,,pending
-nfl,2026_17_MIN_NYJ,2026,17,2027-01-03 12:00,New York Jets,Minnesota Vikings,False,Minnesota Vikings,56.0,-2.0,-4.5,2026-12-28 20:37,,,pending
-nfl,2026_17_LA_TB,2026,17,2027-01-03 12:00,Tampa Bay Buccaneers,Los Angeles Rams,False,Los Angeles Rams,57.6,-2.5,-3.5,2026-12-28 20:37,,,pending
-nfl,2026_17_PIT_TEN,2026,17,2027-01-03 12:00,Tennessee Titans,Pittsburgh Steelers,False,Pittsburgh Steelers,68.2,-6.1,-1.5,2026-12-28 20:37,,,pending
-nfl,2026_17_LV_ARI,2026,17,2027-01-03 15:05,Arizona Cardinals,Las Vegas Raiders,False,Las Vegas Raiders,60.3,-3.4,-5.5,2026-12-28 20:37,,,pending
-nfl,2026_17_DET_CHI,2026,17,2027-01-03 15:25,Chicago Bears,Detroit Lions,False,Chicago Bears,57.6,2.5,,2026-12-28 20:37,,,pending
-nfl,2026_17_PHI_SF,2026,17,2027-01-03 15:25,San Francisco 49ers,Philadelphia Eagles,False,San Francisco 49ers,88.1,15.3,17.5,2026-12-28 20:37,,,pending
-nfl,2026_17_DEN_NE,2026,17,2027-01-03 19:20,New England Patriots,Denver Broncos,False,Denver Broncos,62.0,-4.0,-3.0,2026-12-28 20:37,,,pending
-nfl,2026_17_HOU_GB,2026,17,2027-01-04 19:15,Green Bay Packers,Houston Texans,False,Green Bay Packers,56.9,2.3,3.5,2026-12-28 20:37,,,pending
+cfb,401874423,2026,1,2026-12-28 13:00,Virginia Tech,Army,True,Army,59.2,-5.8,,2026-12-27 14:05,18.0,34.0,correct
+cfb,401915453,2026,1,2026-12-28 16:00,Arizona,Duke,True,Arizona,62.1,7.7,,2026-12-28 15:29,24.0,14.0,correct
+nfl,2026_16_NYG_DET,2026,16,2026-12-28 19:15,Detroit Lions,New York Giants,False,Detroit Lions,69.5,6.6,7.0,2026-12-28 15:29,17.0,10.0,correct
+cfb,401874424,2026,1,2026-12-29 13:00,South Carolina,East Carolina,True,South Carolina,61.6,7.3,,2026-12-29 12:48,,,pending
+cfb,401874425,2026,1,2026-12-29 16:30,Clemson,Oklahoma State,True,Clemson,55.3,3.3,,2026-12-29 12:48,,,pending
+cfb,401874426,2026,1,2026-12-29 20:00,Oregon,Houston,True,Oregon,68.0,11.6,,2026-12-29 12:48,,,pending
+cfb,401874427,2026,1,2026-12-30 10:30,Auburn,Louisville,True,Louisville,54.7,-2.9,,2026-12-29 12:48,,,pending
+cfb,401874428,2026,1,2026-12-30 14:00,Kentucky,Penn State,True,Penn State,58.5,-5.3,,2026-12-29 12:48,,,pending
+cfb,401874299,2026,1,2026-12-30 18:30,Utah,Miami,True,Utah,52.7,1.7,,2026-12-29 12:48,,,pending
+cfb,401874429,2026,1,2026-12-31 11:00,Nebraska,Florida,True,Florida,52.2,-1.4,,2026-12-29 12:48,,,pending
+cfb,401874396,2026,1,2026-12-31 13:00,UCLA,SMU,True,UCLA,50.1,0.1,,2026-12-29 12:48,,,pending
+cfb,401874430,2026,1,2026-12-31 14:45,Ole Miss,USC,True,USC,54.0,-2.5,,2026-12-29 12:48,,,pending
+cfb,401874431,2026,1,2026-12-31 18:30,Missouri,Baylor,True,Missouri,59.3,5.8,,2026-12-29 12:48,,,pending
+nfl,2026_17_BAL_CIN,2026,17,2026-12-31 19:15,Cincinnati Bengals,Baltimore Ravens,False,Cincinnati Bengals,69.6,6.7,8.5,2026-12-29 12:48,,,pending
+cfb,401874320,2026,1,2027-01-01 11:00,Notre Dame,Iowa,True,Notre Dame,59.8,6.1,,2026-12-29 12:48,,,pending
+cfb,401874342,2026,1,2027-01-01 15:00,Georgia,BYU,True,Georgia,68.0,11.6,,2026-12-29 12:48,,,pending
+cfb,401874321,2026,1,2027-01-01 19:00,Wake Forest,Texas,True,Texas,55.1,-3.2,,2026-12-29 12:48,,,pending
+cfb,401874432,2026,1,2027-01-02 11:00,Wisconsin,Oklahoma,True,Oklahoma,61.6,-7.3,,2026-12-29 12:48,,,pending
+cfb,401874433,2026,1,2027-01-02 14:30,Louisiana Tech,Memphis,True,Memphis,56.3,-4.0,,2026-12-29 12:48,,,pending
+cfb,401923399,2026,1,2027-01-02 15:30,North Dakota State,Ohio,True,North Dakota State,65.1,9.6,,2026-12-29 12:48,,,pending
+nfl,2026_17_WAS_JAX,2026,17,2027-01-02 15:30,Jacksonville Jaguars,Washington Commanders,False,Jacksonville Jaguars,74.9,8.7,6.5,2026-12-29 12:48,,,pending
+cfb,401874395,2026,1,2027-01-02 18:30,LSU,Iowa State,True,LSU,67.1,11.0,,2026-12-29 12:48,,,pending
+nfl,2026_17_KC_LAC,2026,17,2027-01-02 19:00,Los Angeles Chargers,Kansas City Chiefs,False,Kansas City Chiefs,72.2,-7.7,-7.5,2026-12-29 12:48,,,pending
+nfl,2026_17_NO_ATL,2026,17,2027-01-03 12:00,Atlanta Falcons,New Orleans Saints,False,New Orleans Saints,54.9,-1.6,-3.0,2026-12-29 12:48,,,pending
+nfl,2026_17_SEA_CAR,2026,17,2027-01-03 12:00,Carolina Panthers,Seattle Seahawks,False,Seattle Seahawks,61.0,-3.6,-3.0,2026-12-29 12:48,,,pending
+nfl,2026_17_IND_CLE,2026,17,2027-01-03 12:00,Cleveland Browns,Indianapolis Colts,False,Cleveland Browns,63.0,4.3,4.5,2026-12-29 12:48,,,pending
+nfl,2026_17_NYG_DAL,2026,17,2027-01-03 12:00,Dallas Cowboys,New York Giants,False,New York Giants,52.2,-0.7,3.5,2026-12-29 12:48,,,pending
+nfl,2026_17_BUF_MIA,2026,17,2027-01-03 12:00,Miami Dolphins,Buffalo Bills,False,Buffalo Bills,89.7,-16.4,-16.5,2026-12-29 12:48,,,pending
+nfl,2026_17_MIN_NYJ,2026,17,2027-01-03 12:00,New York Jets,Minnesota Vikings,False,Minnesota Vikings,56.0,-2.0,-4.5,2026-12-29 12:48,,,pending
+nfl,2026_17_LA_TB,2026,17,2027-01-03 12:00,Tampa Bay Buccaneers,Los Angeles Rams,False,Los Angeles Rams,57.5,-2.5,-3.5,2026-12-29 12:48,,,pending
+nfl,2026_17_PIT_TEN,2026,17,2027-01-03 12:00,Tennessee Titans,Pittsburgh Steelers,False,Pittsburgh Steelers,68.2,-6.1,-1.5,2026-12-29 12:48,,,pending
+nfl,2026_17_LV_ARI,2026,17,2027-01-03 15:05,Arizona Cardinals,Las Vegas Raiders,False,Las Vegas Raiders,60.3,-3.4,-5.5,2026-12-29 12:48,,,pending
+nfl,2026_17_DET_CHI,2026,17,2027-01-03 15:25,Chicago Bears,Detroit Lions,False,Chicago Bears,57.1,2.3,4.5,2026-12-29 12:48,,,pending
+nfl,2026_17_PHI_SF,2026,17,2027-01-03 15:25,San Francisco 49ers,Philadelphia Eagles,False,San Francisco 49ers,88.1,15.3,16.5,2026-12-29 12:48,,,pending
+nfl,2026_17_DEN_NE,2026,17,2027-01-03 19:20,New England Patriots,Denver Broncos,False,Denver Broncos,62.2,-4.0,-3.0,2026-12-29 12:48,,,pending
+nfl,2026_17_HOU_GB,2026,17,2027-01-04 19:15,Green Bay Packers,Houston Texans,False,Green Bay Packers,56.9,2.3,3.5,2026-12-29 12:48,,,pending
